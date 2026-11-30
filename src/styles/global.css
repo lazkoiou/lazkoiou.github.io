@@ -110,6 +110,8 @@ nav a[aria-current="page"] { background: var(--surface-2); color: var(--text); f
 a.card { display: block; text-decoration: none; transition: border-color .15s; }
 a.card:hover { border-color: var(--accent); }
 .link { font-weight: 600; color: var(--accent); text-decoration: none; }
+a.card.project-card { display: flex; flex-direction: column; }
+.project-card .link { margin-top: auto; }
 .meta { color: var(--muted); font-size: .85rem; }
 
 .tags { display: flex; flex-wrap: wrap; gap: .4rem; list-style: none; padding: 0; margin: .5rem 0 .75rem; }
