@@ -3,7 +3,6 @@ title: "The Page Object Model in Playwright"
 description: "Move locators and page actions into page objects, inject them with fixtures, and keep assertions where they belong: in the test."
 date: 2026-12-17
 series: "Test Architecture - Page Object Model (POM)"
-draft: true
 ---
 
 Good locators make a single test stable. Once you have dozens of tests, a new problem appears: the same locators are copied into every file. The Page Object Model (POM) fixes that by giving each page one place in the code that knows how it works.
