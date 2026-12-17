@@ -155,6 +155,56 @@ a.card.project-card { display: flex; flex-direction: column; }
 .pager { display: flex; justify-content: space-between; gap: 1rem; margin-top: 2.5rem; flex-wrap: wrap; }
 .pager a { text-decoration: none; }
 
+/* Blog list: series (left) · posts · coming next (right). Narrow screens: posts first, panels below. */
+.blog-wrap { width: min(100% - 2rem, 1200px); }
+.blog-layout {
+  display: grid; grid-template-columns: minmax(0, 1fr); gap: 2rem; padding-top: 1rem;
+  grid-template-areas: "posts" "series" "next";
+}
+@media (min-width: 1100px) {
+  .blog-layout { grid-template-columns: 210px minmax(0, 1fr) 240px; grid-template-areas: "series posts next"; }
+}
+.blog-posts { grid-area: posts; }
+.series-panel { grid-area: series; position: sticky; top: 5rem; align-self: start; margin-top: 1.5rem; font-size: .9rem; }
+.series-panel h4, .coming-next h4 {
+  margin: 0 0 .5rem; font-size: .8rem; text-transform: uppercase; letter-spacing: .06em; color: var(--muted);
+}
+.series-panel ul { list-style: none; margin: 0; padding: 0; border-left: 2px solid var(--border); }
+.series-panel a { display: block; padding: .35rem .8rem; color: var(--text); text-decoration: none; }
+.series-panel a:hover { color: var(--accent); }
+.series-panel .meta { display: block; font-size: .8rem; }
+
+.coming-next {
+  grid-area: next; position: sticky; top: 5rem; align-self: start; margin-top: 1.5rem; padding: 1rem;
+  border: 1px dashed color-mix(in srgb, var(--accent) 55%, var(--border)); border-radius: 12px;
+  background: color-mix(in srgb, var(--accent) 6%, var(--surface)); font-size: .9rem;
+}
+.coming-next h4 { display: flex; align-items: center; gap: .5rem; color: var(--accent); }
+.coming-next .pulse { width: .5rem; height: .5rem; border-radius: 50%; background: var(--accent); animation: cn-pulse 1.8s ease-out infinite; }
+@keyframes cn-pulse {
+  0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--accent) 60%, transparent); }
+  100% { box-shadow: 0 0 0 .5rem transparent; }
+}
+@media (prefers-reduced-motion: reduce) { .coming-next .pulse { animation: none; } }
+.coming-next ul { list-style: none; margin: 0; padding: 0; display: grid; gap: .6rem; }
+.coming-next li {
+  position: relative; padding: .6rem .7rem; border-radius: 8px; background: var(--surface); border: 1px solid var(--border);
+}
+.coming-next .cn-title { display: block; font-weight: 600; padding-right: 3rem; }
+.coming-next .meta { display: block; font-size: .78rem; margin-top: .15rem; }
+.coming-next .cn-badge {
+  position: absolute; top: .55rem; right: .55rem; padding: .05rem .45rem; border-radius: 999px; font-size: .68rem; font-weight: 700;
+  letter-spacing: .04em; text-transform: uppercase; color: var(--accent); border: 1px solid color-mix(in srgb, var(--accent) 50%, transparent);
+}
+
+.pagination { display: flex; justify-content: center; align-items: center; gap: .4rem; margin: 2rem 0 0; }
+.pagination .pg {
+  min-width: 2.25rem; height: 2.25rem; padding: 0 .6rem; display: inline-flex; align-items: center; justify-content: center;
+  border: 1px solid var(--border); border-radius: 8px; background: var(--surface); color: var(--text); text-decoration: none;
+}
+.pagination a.pg:hover { border-color: var(--accent); }
+.pagination .current { background: var(--accent); border-color: var(--accent); color: var(--accent-text); font-weight: 600; }
+
 .prose { overflow-wrap: anywhere; }
 .prose h2 { margin-top: 2.25rem; font-size: 1.5rem; }
 .prose h3 { margin-top: 1.75rem; }

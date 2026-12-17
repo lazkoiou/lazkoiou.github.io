@@ -3,16 +3,22 @@ import { glob } from 'astro/loaders';
 import { z } from 'astro/zod';
 
 const blog = defineCollection({
-  loader: glob({ pattern: '**/*.md', base: './src/content/blog' }),
+  // Files are `<NNN>_<series-folder>/<YYYYMMDD>_<slug>.md`. NNN orders the series,
+  // YYYYMMDD orders the chapters. Both prefixes are dropped from the id, so the
+  // URL is /blog/<series-folder>/<slug>/. Layout is checked in src/lib/blog.ts.
+  loader: glob({
+    pattern: '**/*.md',
+    base: './src/content/blog',
+    generateId: ({ entry }) =>
+      entry.replace(/\.md$/, '').replace(/^\d{3}_/, '').replace(/\/\d{8}_/, '/'),
+  }),
   schema: z.object({
     title: z.string(),
     description: z.string(),
     date: z.coerce.date(),
-    tags: z.array(z.string()).default([]),
     draft: z.boolean().default(false),
-    // Optional: group posts into a multi-chapter series.
-    series: z.string().optional(),
-    order: z.number().optional(),
+    // Must match the folder name without its NNN_ prefix (slugified).
+    series: z.string(),
   }),
 });
 

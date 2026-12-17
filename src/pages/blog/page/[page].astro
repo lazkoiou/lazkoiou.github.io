@@ -1,0 +1,17 @@
+---
+// Blog list pages 2+. Page 1 is /blog/ (src/pages/blog/index.astro).
+import BlogList from '../../../components/BlogList.astro';
+import { getPosts, pageCount } from '../../../lib/blog';
+
+export async function getStaticPaths() {
+  const posts = await getPosts();
+  return Array.from({ length: pageCount(posts) - 1 }, (_, i) => ({
+    params: { page: String(i + 2) },
+    props: { posts, page: i + 2 },
+  }));
+}
+
+const { posts, page } = Astro.props;
+---
+
+<BlogList posts={posts} page={page} />

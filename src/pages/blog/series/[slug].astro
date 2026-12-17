@@ -1,6 +1,6 @@
 ---
 import Base from '../../../layouts/Base.astro';
-import { getPosts, allSeries, seriesChapters, slugify, formatDate } from '../../../lib/blog';
+import { getPosts, allSeries, seriesChapters, slugify, formatDate, chapter } from '../../../lib/blog';
 
 export async function getStaticPaths() {
   const posts = await getPosts();
@@ -21,10 +21,10 @@ const { series, chapters } = Astro.props;
       <p>{chapters.length} chapters, in reading order.</p>
     </div>
     <ol class="post-list" style="list-style: none; padding: 0">
-      {chapters.map((c, i) => (
+      {chapters.map((c) => (
         <li>
           <a class="card" href={`/blog/${c.id}/`}>
-            <p class="meta" style="margin: 0">Chapter {c.data.order ?? i + 1} · {formatDate(c.data.date)}</p>
+            <p class="meta" style="margin: 0">Chapter {chapter(c)} · {formatDate(c.data.date)}</p>
             <h3>{c.data.title}</h3>
             <p style="margin: 0">{c.data.description}</p>
           </a>

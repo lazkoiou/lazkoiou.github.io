@@ -2,10 +2,8 @@
 title: "Treat test code as production code"
 description: "Why typed, reviewed and well-structured tests are the difference between a trusted suite and a noisy one."
 date: 2026-09-20
-tags: [practices, quality]
+series: "Automation testing principles"
 ---
-
-> Sample post: replace it with your own writing, or delete this file.
 
 A flaky or unreadable test suite doesn't just waste time: it teaches a team to ignore red builds. Three habits keep that from happening.
 

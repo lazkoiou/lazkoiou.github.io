@@ -19,7 +19,7 @@ Requires Node 22.12 or newer.
 - `src/pages/index.astro`: home page (about, skills, experience)
 - `src/data/demos.ts`: the interactive test demos (spec, mock app, scripted steps)
 - `src/components/Simulator.astro`: the "run tests" widget (code, mock browser, terminal, report)
-- `src/content/blog/*.md`: blog posts
+- `src/content/blog/<NNN>_<series>/<YYYYMMDD>_<slug>.md`: blog posts, one folder per series
 - `astro.config.mjs`: set `site` to your real URL (used by RSS and the sitemap)
 
 ## Add a project demo
@@ -28,18 +28,18 @@ Add an entry to `demos` in `src/data/demos.ts`. A demo has the spec text, a mock
 
 ## Write a blog post
 
-Create `src/content/blog/my-post.md`:
+Every post belongs to a series and lives in that series' folder. Create `src/content/blog/001_playwright-from-zero/20261021_my-post.md`:
 
 ```md
 ---
 title: "My post"
 description: "One-line summary"
 date: 2026-10-21
-tags: [playwright]
+series: "Playwright from zero"
 ---
 ```
 
-For a multi-chapter series, add `series: "Series name"` and `order: 1, 2, 3…` to each chapter. Set `draft: true` to hide a post from production builds. The three posts included are samples to replace.
+The folder is a 3-digit number that orders the series, plus the series name in lowercase with dashes (`001_playwright-from-zero/`). The file name starts with the post's `date` as `YYYYMMDD_`, which orders the chapters. Both prefixes are dropped from the URL: `/blog/playwright-from-zero/my-post/`. Set `draft: true` to hide a post from production builds. See `BLOGGING.md` for the full guide.
 
 ## Contact form
 

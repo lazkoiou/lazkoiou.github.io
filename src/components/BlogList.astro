@@ -1,0 +1,70 @@
+---
+// One page of the blog list: series panel (left), posts, "Coming next…" panel (right).
+// Used by /blog/ (page 1) and /blog/page/<n>/ (pages 2+).
+import Base from '../layouts/Base.astro';
+import PostCard from './PostCard.astro';
+import Pagination from './Pagination.astro';
+import { allSeries, seriesChapters, slugify, pagePosts, pageCount, type Post } from '../lib/blog';
+import { upcoming } from '../data/upcoming';
+
+interface Props {
+  posts: Post[];
+  page: number;
+}
+const { posts, page } = Astro.props;
+const last = pageCount(posts);
+const series = allSeries(posts).map((name) => ({ name, chapters: seriesChapters(posts, name).length }));
+---
+
+<Base
+  title={page === 1 ? 'Blog' : `Blog · page ${page}`}
+  description="Writing about test automation, Playwright and quality engineering."
+>
+  <div class="wrap blog-wrap">
+    <div class="page-head">
+      <h1>Blog</h1>
+      <p>Notes on test automation, Playwright and building quality into the delivery pipeline.</p>
+      <p class="meta"><a href="/rss.xml">RSS feed</a></p>
+    </div>
+
+    <div class="blog-layout">
+      {series.length > 0 && (
+        <aside class="series-panel" aria-label="Series">
+          <h4>Series</h4>
+          <ul>
+            {series.map((s) => (
+              <li>
+                <a href={`/blog/series/${slugify(s.name)}/`}>
+                  {s.name}
+                  <span class="meta">{s.chapters} chapter{s.chapters === 1 ? '' : 's'}</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </aside>
+      )}
+
+      <section class="blog-posts" aria-label="Posts">
+        <div class="post-list">
+          {pagePosts(posts, page).map((p) => <PostCard post={p} />)}
+        </div>
+        <Pagination current={page} last={last} />
+      </section>
+
+      {upcoming.length > 0 && (
+        <aside class="coming-next" aria-labelledby="coming-next-title">
+          <h4 id="coming-next-title"><span class="pulse" aria-hidden="true"></span>Coming next…</h4>
+          <ul>
+            {upcoming.map((u) => (
+              <li>
+                <span class="cn-title">{u.title}</span>
+                {u.series && <span class="meta">{u.series}</span>}
+                <span class="cn-badge">Soon</span>
+              </li>
+            ))}
+          </ul>
+        </aside>
+      )}
+    </div>
+  </div>
+</Base>

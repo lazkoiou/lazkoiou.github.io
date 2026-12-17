@@ -1,0 +1,21 @@
+---
+// Page controls: << < [current] > last
+// << and < appear only after page 1; > and the last-page number only before the last page.
+import { blogPageUrl } from '../lib/blog';
+
+interface Props {
+  current: number;
+  last: number;
+}
+const { current, last } = Astro.props;
+const notFirst = current > 1;
+const notLast = current < last;
+---
+
+<nav class="pagination" aria-label="Blog pages">
+  {notFirst && <a class="pg" href={blogPageUrl(1)} aria-label="First page">«</a>}
+  {notFirst && <a class="pg" href={blogPageUrl(current - 1)} rel="prev" aria-label="Previous page">‹</a>}
+  <span class="pg current" aria-current="page" aria-label={`Page ${current} of ${last}`}>{current}</span>
+  {notLast && <a class="pg" href={blogPageUrl(current + 1)} rel="next" aria-label="Next page">›</a>}
+  {notLast && <a class="pg" href={blogPageUrl(last)} aria-label={`Last page, page ${last}`}>{last}</a>}
+</nav>

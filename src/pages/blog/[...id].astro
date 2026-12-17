@@ -10,7 +10,7 @@ export async function getStaticPaths() {
 
 const { post, posts } = Astro.props;
 const { Content, headings } = await render(post);
-const { title, description, date, tags, series } = post.data;
+const { title, description, date, series } = post.data;
 
 const chapters = series ? seriesChapters(posts, series) : [];
 const idx = chapters.findIndex((c) => c.id === post.id);
@@ -26,9 +26,6 @@ const toc = headings.filter((h) => h.depth === 2 || h.depth === 3);
         <p class="meta"><a href="/blog">← Blog</a></p>
         <h1 style="font-size: clamp(1.8rem, 5vw, 2.5rem)">{title}</h1>
         <p class="meta">{formatDate(date)}</p>
-        <ul class="tags">
-          {tags.map((t) => <li><a href={`/blog/tags/${slugify(t)}/`}>{t}</a></li>)}
-        </ul>
 
         {series && (
           <aside class="card series-box">
