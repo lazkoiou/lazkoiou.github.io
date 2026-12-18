@@ -95,11 +95,11 @@ import { DashboardPage } from '../pages/DashboardPage';
 
 test('valid user reaches the dashboard', async ({ page }) => {
   const loginPage = new LoginPage(page);
-  const dashboard = new DashboardPage(page);
+  const dashboardPage = new DashboardPage(page);
 
   await loginPage.goto();
   await loginPage.login('qa@example.com', 's3cret-pass');
-  await expect(dashboard.heading).toBeVisible();
+  await expect(dashboardPage.heading).toBeVisible();
 });
 ```
 
@@ -189,4 +189,4 @@ playwright.config.ts
 
 ## Takeaway
 
-One page, one class, one place to change. Page objects own locators and user actions, fixtures hand them to your tests, and tests keep the assertions. The [UI - Login flow demo](/projects/login-flow) runs the same login tests you've seen in this chapter.
+One page, one class, one place to change. Page objects own locators and user actions, fixtures hand them to your tests, and tests keep the assertions.

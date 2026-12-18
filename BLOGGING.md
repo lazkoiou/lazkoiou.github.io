@@ -75,11 +75,15 @@ When linking to another post, use its URL with a trailing slash, for example `[p
 npm run dev
 ```
 
-Open http://localhost:4321/blog. Drafts don't show up, so set `draft: false` (or remove the line) when you want to see the post.
+Open http://localhost:4321/blog. Drafts show up here, but not in the production build (`npm run build`) or on the live site.
 
 ## 5. Publish
 
-If the post is listed in the blog's "Coming next…" panel, remove its entry from `src/data/upcoming.ts`. Commit and push the new file. The GitHub Actions workflow rebuilds and deploys the site.
+1. Remove the `draft: true` line from the post's frontmatter.
+2. If the post is listed in the blog's "Coming next…" panel, remove its entry from `src/data/upcoming.ts` in the same change. The entry's title is the planned name, so it may not match the final post title exactly.
+3. Commit and push. The GitHub Actions workflow rebuilds and deploys the site.
+
+When Claude Code writes a post, it saves it as a draft and then asks whether to publish it.
 
 ## Notes
 

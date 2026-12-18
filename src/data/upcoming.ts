@@ -6,6 +6,5 @@ export interface UpcomingPost {
 }
 
 export const upcoming: UpcomingPost[] = [
-  { title: 'Page Object Manager', series: 'Test Architecture - Page Object Model (POM)' },
   { title: 'Expanding POM with components', series: 'Test Architecture - Page Object Model (POM)' },
 ];

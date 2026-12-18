@@ -38,8 +38,15 @@ draft: true
 - Required: `title`, `description`, `date`, `series`. Schema: `src/content.config.ts`.
 - Use today's date for a new post, and name the file to match.
 - A new chapter must be dated later than the series' existing chapters, or it will be numbered before them.
-- When publishing a post listed in the "Coming next…" panel (`src/data/upcoming.ts`), remove that entry. Add planned posts there when the user announces them.
+- Add planned posts to the "Coming next…" panel (`src/data/upcoming.ts`) when the user announces them.
 - New posts start with `draft: true` unless the user asks to publish. Drafts show in `npm run dev` but are left out of the production build and the chapter numbering.
+
+## Publishing
+
+- **Ask right after creating a post.** As soon as a new draft is written and the build passes, ask the user whether to publish it now (for example in the wrap-up question, with "Publish it" / "Keep as draft"). Don't publish without their yes.
+- **To publish:** remove `draft: true` from the frontmatter (don't set it to `false`).
+- **Remove its "Coming next…" entry in the same change.** Whenever a post is published, delete its entry from `src/data/upcoming.ts`. Match by topic, not exact wording: the entry's `title` is the planned name and often differs from the final post title. If no entry matches, leave the file alone.
+- Then run the build and confirm the post appears in `dist/blog/<series-folder>/<slug>/` and on the blog list.
 
 ## Build-time checks
 
@@ -56,7 +63,7 @@ Fix the content rather than loosening the check.
 ## Links
 
 - Link to posts by URL with a trailing slash, without prefixes: `/blog/playwright-from-zero/locators/`.
-- Link to project demos at `/projects/<id>`, with the `id` from `src/data/demos.ts`. Use the demo's current `title` as link text.
+- Don't link or mention project demos (`/projects/<id>`) unless the user names the demo to reference for that post. When they do, use the `id` from `src/data/demos.ts` and the demo's current `title` as link text.
 - After moving a post to another series or renaming its slug, grep for the old URL (`grep -rn "/blog/<old>/" src BLOGGING.md README.md`) and update every link.
 - When a post moves series, rewrite references to the old series in its title and body ("part 2", "in the previous chapter") as links.
 
@@ -64,8 +71,9 @@ Fix the content rather than loosening the check.
 
 - Open with a short paragraph stating the problem the post solves, then use `##` sections. `##` and `###` headings build the table of contents.
 - Practical and compact: real code in ` ```ts ` blocks, Playwright with TypeScript, role/label locators, web-first assertions, no `waitForTimeout`.
-- Reuse the demos' example app where it fits (login with `qa@example.com`, the shop and cart, the Notes API) so posts and demos tell one story.
-- End with a short `## Takeaway`, or `## What's next` inside a series, linking a relevant demo when there is one.
+- Every name that holds a page object ends in `Page`: variables, fixtures, getters and private fields (`loginPage`, `pom.cartPage`, `_dashboardPage`), never `login`, `cart` or `dashboard`. Classes too: `LoginPage`. The Page Object Manager fixture is called `pom`.
+- Reuse the demos' example app where it fits (login with `qa@example.com`, the shop and cart, the Notes API) so posts and demos tell one story, but without naming or linking the demos (see Links).
+- End with a short `## Takeaway`, or `## What's next` inside a series.
 - Prefer one clear recommendation over a survey of options. Keep each post on one idea and cut sections it doesn't need.
 
 ## Verify
